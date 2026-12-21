@@ -1,0 +1,709 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="cyan">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Sunidh Kumar — B.Tech IT Student &amp; Developer</title>
+  <meta
+    name="description"
+    content="Portfolio of Sunidh Kumar, a B.Tech 1st-year Information Technology student at MMMUT Gorakhpur learning C++ and Web Development."
+  />
+  <meta name="theme-color" content="#07080f" />
+  <script>
+    try {
+      const saved = localStorage.getItem('sk-accent-theme');
+      if (saved === 'cyan' || saved === 'emerald' || saved === 'violet') {
+        document.documentElement.setAttribute('data-theme', saved);
+      }
+    } catch {}
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <!-- Ambient Background Layers -->
+  <div class="bg-grid" aria-hidden="true"></div>
+  <div class="bg-glow bg-glow-1" aria-hidden="true"></div>
+  <div class="bg-glow bg-glow-2" aria-hidden="true"></div>
+  <div class="bg-glow bg-glow-3" aria-hidden="true"></div>
+
+  <!-- Navigation -->
+  <header class="navbar" id="navbar">
+    <div class="container nav-inner">
+      <a href="#hero" class="brand" aria-label="Sunidh Kumar Home">
+        <span class="brand-text">SK</span><span class="brand-dot">.</span>
+      </a>
+
+      <nav class="nav-links" id="navLinks" aria-label="Primary Navigation">
+        <a href="#about" class="nav-link">About</a>
+        <a href="#skills" class="nav-link">Skills</a>
+        <a href="#projects" class="nav-link">Projects</a>
+        <a href="#terminal" class="nav-link">Terminal</a>
+        <a href="#contact" class="nav-link nav-cta">Contact</a>
+      </nav>
+
+      <div class="nav-controls">
+        <!-- Accent Color Switcher -->
+        <button
+          type="button"
+          class="theme-switcher"
+          id="themeSwitcher"
+          aria-label="Switch accent color theme (Cyan, Emerald, Violet)"
+          title="Switch accent color"
+        >
+          <span class="theme-dots" aria-hidden="true">
+            <span class="theme-dot dot-cyan" data-dot="cyan"></span>
+            <span class="theme-dot dot-emerald" data-dot="emerald"></span>
+            <span class="theme-dot dot-violet" data-dot="violet"></span>
+          </span>
+          <span class="theme-label" id="themeLabel">Cyan</span>
+        </button>
+
+        <button
+          class="nav-toggle"
+          id="navToggle"
+          type="button"
+          aria-label="Toggle navigation menu"
+          aria-expanded="false"
+          aria-controls="navLinks"
+        >
+          <span></span>
+          <span></span>
+          <span></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- Hero Section -->
+    <section class="hero" id="hero">
+      <canvas id="heroCanvas" class="hero-canvas" aria-hidden="true"></canvas>
+
+      <div class="container hero-grid">
+        <div class="hero-content reveal">
+          <div class="status-pill">
+            <span class="status-dot" aria-hidden="true"></span>
+            <span>Open to learning &amp; collaborations</span>
+          </div>
+
+          <p class="hero-greeting">Hello, world — I’m</p>
+          <h1 class="hero-title">
+            <span class="gradient-text">Sunidh Kumar</span>
+          </h1>
+
+          <div class="typing-row" aria-live="polite">
+            <span class="typing-prefix">&gt;_</span>
+            <span class="typing-text" id="typingText"></span>
+            <span class="typing-cursor" aria-hidden="true"></span>
+          </div>
+
+          <p class="hero-description">
+            1st-year B.Tech Information Technology student at
+            <strong>MMMUT Gorakhpur</strong>, building strong foundations in
+            <strong>C++</strong> and crafting clean, responsive interfaces with
+            modern <strong>Web Development</strong>.
+          </p>
+
+          <div class="hero-actions">
+            <a href="#projects" class="btn btn-primary">
+              <span>View Projects</span>
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <line x1="5" y1="12" x2="19" y2="12"></line>
+                <polyline points="12 5 19 12 12 19"></polyline>
+              </svg>
+            </a>
+            <a href="https://github.com/Sunidh404" target="_blank" rel="noopener noreferrer" class="btn btn-glass">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"></path>
+              </svg>
+              <span>GitHub</span>
+            </a>
+            <a href="#terminal" class="btn btn-glass btn-mono">&gt;_ Terminal</a>
+          </div>
+        </div>
+
+        <!-- Glowing Code Preview Card -->
+        <div class="hero-visual reveal" aria-label="Developer profile snippet">
+          <div class="code-card glass spotlight">
+            <div class="code-header">
+              <div class="window-dots" aria-hidden="true">
+                <span class="dot dot-red"></span>
+                <span class="dot dot-yellow"></span>
+                <span class="dot dot-green"></span>
+              </div>
+              <span class="code-filename">sunidh.cpp</span>
+            </div>
+            <pre class="code-body"><code><span class="c-keyword">#include</span> <span class="c-string">&lt;iostream&gt;</span>
+<span class="c-keyword">#include</span> <span class="c-string">&lt;vector&gt;</span>
+
+<span class="c-keyword">struct</span> <span class="c-type">Student</span> {
+  std::string name     = <span class="c-string">"Sunidh Kumar"</span>;
+  std::string college  = <span class="c-string">"MMMUT Gorakhpur"</span>;
+  std::string branch   = <span class="c-string">"B.Tech IT"</span>;
+  std::string github   = <span class="c-string">"@Sunidh404"</span>;
+  <span class="c-keyword">int</span> year             = <span class="c-number">1</span>;
+  std::vector&lt;std::string&gt; focus = {
+    <span class="c-string">"C++"</span>, <span class="c-string">"C"</span>, <span class="c-string">"Web Dev"</span>
+  };
+};
+
+<span class="c-comment">// Learning one commit at a time</span>
+<span class="c-keyword">bool</span> <span class="c-func">isBuilding</span>() { <span class="c-keyword">return</span> <span class="c-number">true</span>; }</code></pre>
+            <div class="code-footer">
+              <span class="badge-mini">C++20</span>
+              <span class="badge-mini">UTF-8</span>
+              <span class="badge-mini badge-live">● Ready</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <a href="#about" class="scroll-hint" aria-label="Scroll to About section">
+        <span class="scroll-mouse" aria-hidden="true"></span>
+      </a>
+    </section>
+
+    <!-- About Section -->
+    <section class="section" id="about">
+      <div class="container">
+        <div class="section-header reveal">
+          <span class="section-tag">01 / About</span>
+          <h2 class="section-title">A curious builder starting strong</h2>
+        </div>
+
+        <div class="about-grid">
+          <div class="about-card glass spotlight reveal">
+            <p class="about-lead">
+              I’m <strong>Sunidh Kumar</strong>, a first-year B.Tech student in
+              Information Technology at
+              <strong>Madan Mohan Malaviya University of Technology (MMMUT), Gorakhpur</strong>.
+            </p>
+            <p>
+              Right now, I’m focused on mastering the core building blocks of
+              computer science — writing clean, logical code in
+              <strong>C</strong> and <strong>C++</strong> while exploring how
+              the modern web comes together with <strong>HTML</strong>,
+              <strong>CSS</strong>, and <strong>JavaScript</strong>.
+            </p>
+            <p>
+              I enjoy turning concepts I learn into small, tangible projects,
+              tracking my progress with <strong>Git</strong>, and shipping sites
+              live on <strong>Vercel</strong>. Every project is a chance to
+              write cleaner code and design better user experiences.
+            </p>
+          </div>
+
+          <div class="about-highlights">
+            <article class="highlight-card glass spotlight reveal">
+              <div class="highlight-icon" aria-hidden="true">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M22 10v6M2 10l10-5 10 5-10 5z"></path>
+                  <path d="M6 12v5c3 3 9 3 12 0v-5"></path>
+                </svg>
+              </div>
+              <div>
+                <h3>Education</h3>
+                <p>B.Tech in Information Technology · 1st Year</p>
+                <span class="muted">MMMUT, Gorakhpur</span>
+              </div>
+            </article>
+
+            <article class="highlight-card glass spotlight reveal">
+              <div class="highlight-icon" aria-hidden="true">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                  <polyline points="16 18 22 12 16 6"></polyline>
+                  <polyline points="8 6 2 12 8 18"></polyline>
+                </svg>
+              </div>
+              <div>
+                <h3>Current Focus</h3>
+                <p>C++ Fundamentals &amp; Web Development</p>
+                <span class="muted">Problem solving + responsive UI</span>
+              </div>
+            </article>
+
+            <article class="highlight-card glass spotlight reveal">
+              <div class="highlight-icon" aria-hidden="true">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                  <circle cx="12" cy="12" r="10"></circle>
+                  <polygon points="16.24 7.76 14.12 14.12 7.76 16.24 9.88 9.88 16.24 7.76"></polygon>
+                </svg>
+              </div>
+              <div>
+                <h3>Mindset</h3>
+                <p>Consistent &amp; Hands-on Learning</p>
+                <span class="muted">Build, break, learn, ship</span>
+              </div>
+            </article>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Skills Section -->
+    <section class="section" id="skills">
+      <div class="container">
+        <div class="section-header reveal">
+          <span class="section-tag">02 / Skills</span>
+          <h2 class="section-title">Tools &amp; technologies I’m working with</h2>
+          <p class="section-subtitle">
+            Building a solid foundation across programming, frontend design, version control, and deployment.
+          </p>
+        </div>
+
+        <div class="skills-grid">
+          <!-- C++ -->
+          <article class="skill-card glass spotlight tilt-card reveal" style="--skill-color: #60a5fa;">
+            <div class="tilt-glare" aria-hidden="true"></div>
+            <div class="skill-top">
+              <div class="skill-icon" aria-hidden="true">
+                <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M12 2L3 7v10l9 5 9-5V7l-9-5z"></path>
+                  <text x="12" y="15.2" text-anchor="middle" fill="currentColor" stroke="none" font-family="JetBrains Mono, monospace" font-size="6.8" font-weight="700">C++</text>
+                </svg>
+              </div>
+              <span class="skill-type">Language</span>
+            </div>
+            <h3>C++</h3>
+            <p>Core syntax, control flow, functions, STL basics, and algorithmic problem solving.</p>
+            <div class="skill-meta">
+              <span>Active Focus</span>
+              <span class="skill-level">Learning</span>
+            </div>
+            <div class="skill-bar" aria-hidden="true"><span style="--progress: 62%;"></span></div>
+          </article>
+
+          <!-- C -->
+          <article class="skill-card glass spotlight tilt-card reveal" style="--skill-color: #818cf8;">
+            <div class="tilt-glare" aria-hidden="true"></div>
+            <div class="skill-top">
+              <div class="skill-icon" aria-hidden="true">
+                <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                  <circle cx="12" cy="12" r="9"></circle>
+                  <text x="12" y="15.6" text-anchor="middle" fill="currentColor" stroke="none" font-family="JetBrains Mono, monospace" font-size="10.5" font-weight="700">C</text>
+                </svg>
+              </div>
+              <span class="skill-type">Language</span>
+            </div>
+            <h3>C</h3>
+            <p>Structured programming fundamentals, loops, arrays, pointers, and memory basics.</p>
+            <div class="skill-meta">
+              <span>Coursework</span>
+              <span class="skill-level">Foundations</span>
+            </div>
+            <div class="skill-bar" aria-hidden="true"><span style="--progress: 68%;"></span></div>
+          </article>
+
+          <!-- HTML -->
+          <article class="skill-card glass spotlight tilt-card reveal" style="--skill-color: #fb923c;">
+            <div class="tilt-glare" aria-hidden="true"></div>
+            <div class="skill-top">
+              <div class="skill-icon" aria-hidden="true">
+                <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M4 3h16l-1.5 16L12 21l-6.5-2L4 3z"></path>
+                  <path d="M8 8h8l-.5 4H9l.3 3L12 16l2.7-1"></path>
+                </svg>
+              </div>
+              <span class="skill-type">Markup</span>
+            </div>
+            <h3>HTML</h3>
+            <p>Semantic structure, accessible layouts, forms, metadata, and clean document outlines.</p>
+            <div class="skill-meta">
+              <span>Web Core</span>
+              <span class="skill-level">Hands-on</span>
+            </div>
+            <div class="skill-bar" aria-hidden="true"><span style="--progress: 75%;"></span></div>
+          </article>
+
+          <!-- CSS -->
+          <article class="skill-card glass spotlight tilt-card reveal" style="--skill-color: #38bdf8;">
+            <div class="tilt-glare" aria-hidden="true"></div>
+            <div class="skill-top">
+              <div class="skill-icon" aria-hidden="true">
+                <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                  <rect x="3" y="3" width="18" height="18" rx="4"></rect>
+                  <path d="M7 9h10M7 13h6M7 17h4"></path>
+                </svg>
+              </div>
+              <span class="skill-type">Styling</span>
+            </div>
+            <h3>CSS</h3>
+            <p>Flexbox, Grid, responsive design, custom properties, glassmorphism, and smooth transitions.</p>
+            <div class="skill-meta">
+              <span>Web Core</span>
+              <span class="skill-level">Hands-on</span>
+            </div>
+            <div class="skill-bar" aria-hidden="true"><span style="--progress: 70%;"></span></div>
+          </article>
+
+          <!-- Git -->
+          <article class="skill-card glass spotlight tilt-card reveal" style="--skill-color: #f472b6;">
+            <div class="tilt-glare" aria-hidden="true"></div>
+            <div class="skill-top">
+              <div class="skill-icon" aria-hidden="true">
+                <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                  <circle cx="6" cy="6" r="2.5"></circle>
+                  <circle cx="18" cy="6" r="2.5"></circle>
+                  <circle cx="6" cy="18" r="2.5"></circle>
+                  <path d="M6 8.5v7"></path>
+                  <path d="M18 8.5c0 4.5-12 2.5-12 7"></path>
+                </svg>
+              </div>
+              <span class="skill-type">Version Control</span>
+            </div>
+            <h3>Git</h3>
+            <p>Tracking changes, commits, branching basics, and managing code cleanly across projects.</p>
+            <div class="skill-meta">
+              <span>Workflow</span>
+              <span class="skill-level">Learning</span>
+            </div>
+            <div class="skill-bar" aria-hidden="true"><span style="--progress: 58%;"></span></div>
+          </article>
+
+          <!-- Vercel -->
+          <article class="skill-card glass spotlight tilt-card reveal" style="--skill-color: #34d399;">
+            <div class="tilt-glare" aria-hidden="true"></div>
+            <div class="skill-top">
+              <div class="skill-icon" aria-hidden="true">
+                <svg width="26" height="26" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                  <path d="M12 4L21 20H3L12 4z"></path>
+                </svg>
+              </div>
+              <span class="skill-type">Deployment</span>
+            </div>
+            <h3>Vercel</h3>
+            <p>Fast static &amp; web deployments, preview URLs, and shipping projects straight from the terminal.</p>
+            <div class="skill-meta">
+              <span>Hosting</span>
+              <span class="skill-level">Exploring</span>
+            </div>
+            <div class="skill-bar" aria-hidden="true"><span style="--progress: 55%;"></span></div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Projects Section -->
+    <section class="section" id="projects">
+      <div class="container">
+        <div class="section-header reveal">
+          <span class="section-tag">03 / Projects</span>
+          <h2 class="section-title">Selected work &amp; upcoming builds</h2>
+          <p class="section-subtitle">
+            Explore what’s live and what’s queued up next as I grow in C++ and web development.
+          </p>
+        </div>
+
+        <div class="projects-grid">
+          <!-- Project 1 -->
+          <article class="project-card glass spotlight tilt-card reveal">
+            <div class="tilt-glare" aria-hidden="true"></div>
+            <div class="project-banner banner-1" aria-hidden="true">
+              <div class="banner-orb"></div>
+              <span class="banner-label">&lt;portfolio /&gt;</span>
+              <span class="project-status status-active">Live</span>
+            </div>
+            <div class="project-body">
+              <h3>Personal Portfolio Website</h3>
+              <p>
+                An interactive dark-mode portfolio featuring constellation canvas,
+                3D tilt cards, mini-terminal, accent switcher, and glassmorphism.
+              </p>
+              <div class="tag-list">
+                <span>HTML</span>
+                <span>CSS</span>
+                <span>JavaScript</span>
+                <span>Vercel</span>
+              </div>
+              <div class="project-links">
+                <a href="https://my-portfolio-sigma-hazel-92.vercel.app" target="_blank" rel="noopener noreferrer" class="project-link">
+                  <span>Live Preview</span>
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path>
+                    <polyline points="15 3 21 3 21 9"></polyline>
+                    <line x1="10" y1="14" x2="21" y2="3"></line>
+                  </svg>
+                </a>
+                <a href="https://github.com/Sunidh404" target="_blank" rel="noopener noreferrer" class="project-link">
+                  <span>GitHub</span>
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <polyline points="16 18 22 12 16 6"></polyline>
+                    <polyline points="8 6 2 12 8 18"></polyline>
+                  </svg>
+                </a>
+              </div>
+            </div>
+          </article>
+
+          <!-- Project 2 -->
+          <article class="project-card glass spotlight tilt-card reveal">
+            <div class="tilt-glare" aria-hidden="true"></div>
+            <div class="project-banner banner-2" aria-hidden="true">
+              <div class="banner-orb"></div>
+              <span class="banner-label">main.cpp</span>
+              <span class="project-status">Coming Soon</span>
+            </div>
+            <div class="project-body">
+              <h3>C++ Console Toolkit</h3>
+              <p>
+                An upcoming collection of clean C++ CLI utilities and practice
+                solutions covering arrays, recursion, sorting, and logic building.
+              </p>
+              <div class="tag-list">
+                <span>C++</span>
+                <span>C</span>
+                <span>Git</span>
+              </div>
+              <div class="project-links">
+                <a href="#terminal" class="project-link">
+                  <span>Try Terminal</span>
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <polyline points="4 17 10 11 4 5"></polyline>
+                    <line x1="12" y1="19" x2="20" y2="19"></line>
+                  </svg>
+                </a>
+                <a href="https://github.com/Sunidh404" target="_blank" rel="noopener noreferrer" class="project-link">
+                  <span>GitHub</span>
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <polyline points="16 18 22 12 16 6"></polyline>
+                    <polyline points="8 6 2 12 8 18"></polyline>
+                  </svg>
+                </a>
+              </div>
+            </div>
+          </article>
+
+          <!-- Project 3 -->
+          <article class="project-card glass spotlight tilt-card reveal">
+            <div class="tilt-glare" aria-hidden="true"></div>
+            <div class="project-banner banner-3" aria-hidden="true">
+              <div class="banner-orb"></div>
+              <span class="banner-label">ui.lab()</span>
+              <span class="project-status">Coming Soon</span>
+            </div>
+            <div class="project-body">
+              <h3>Responsive Web Mini-Apps</h3>
+              <p>
+                Future interactive frontend experiments — calculators, to-do lists,
+                and landing page layouts built to sharpen HTML, CSS, and JS skills.
+              </p>
+              <div class="tag-list">
+                <span>HTML</span>
+                <span>CSS</span>
+                <span>JavaScript</span>
+              </div>
+              <div class="project-links">
+                <a href="#" class="project-link placeholder-link" data-label="Web Mini-Apps demo">
+                  <span>Coming Soon</span>
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <circle cx="12" cy="12" r="10"></circle>
+                    <polyline points="12 6 12 12 16 14"></polyline>
+                  </svg>
+                </a>
+                <a href="https://github.com/Sunidh404" target="_blank" rel="noopener noreferrer" class="project-link">
+                  <span>GitHub</span>
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <polyline points="16 18 22 12 16 6"></polyline>
+                    <polyline points="8 6 2 12 8 18"></polyline>
+                  </svg>
+                </a>
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Interactive Mini-Terminal Section -->
+    <section class="section" id="terminal">
+      <div class="container">
+        <div class="section-header reveal">
+          <span class="section-tag">04 / Terminal</span>
+          <h2 class="section-title">Explore via command line</h2>
+          <p class="section-subtitle">
+            Type a command below (or tap a quick chip) to learn more about me right in the shell.
+          </p>
+        </div>
+
+        <div class="terminal-shell glass spotlight reveal" id="terminalShell">
+          <div class="terminal-bar">
+            <div class="window-dots" aria-hidden="true">
+              <span class="dot dot-red"></span>
+              <span class="dot dot-yellow"></span>
+              <span class="dot dot-green"></span>
+            </div>
+            <span class="terminal-title">sunidh@mmmut: ~/portfolio</span>
+            <span class="terminal-badge">zsh</span>
+          </div>
+
+          <div class="terminal-quick" aria-label="Quick terminal commands">
+            <button type="button" class="quick-cmd" data-cmd="help">help</button>
+            <button type="button" class="quick-cmd" data-cmd="about">about</button>
+            <button type="button" class="quick-cmd" data-cmd="skills">skills</button>
+            <button type="button" class="quick-cmd" data-cmd="projects">projects</button>
+            <button type="button" class="quick-cmd" data-cmd="contact">contact</button>
+            <button type="button" class="quick-cmd" data-cmd="theme">theme</button>
+            <button type="button" class="quick-cmd" data-cmd="clear">clear</button>
+          </div>
+
+          <div class="terminal-output" id="terminalOutput" role="log" aria-live="polite" aria-label="Terminal output">
+            <div class="term-line term-welcome">
+              Welcome to <strong>Sunidh's Portfolio Terminal</strong> v2.0 — type <span class="term-accent">help</span> to see available commands.
+            </div>
+          </div>
+
+          <form class="terminal-input-row" id="terminalForm" autocomplete="off">
+            <label for="terminalInput" class="term-prompt">
+              <span class="term-user">sunidh@mmmut</span><span class="term-sep">:</span><span class="term-path">~</span><span class="term-dollar">$</span>
+            </label>
+            <input
+              type="text"
+              id="terminalInput"
+              class="term-input"
+              placeholder="Type a command (try: help)"
+              spellcheck="false"
+              autocapitalize="off"
+              aria-label="Terminal command input"
+            />
+          </form>
+        </div>
+      </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section class="section" id="contact">
+      <div class="container">
+        <div class="section-header reveal">
+          <span class="section-tag">05 / Contact</span>
+          <h2 class="section-title">Let’s connect</h2>
+          <p class="section-subtitle">
+            Want to talk about C++, web development, study projects, or just say hi? Drop a message.
+          </p>
+        </div>
+
+        <div class="contact-grid">
+          <div class="contact-info reveal">
+            <button
+              type="button"
+              class="contact-card glass spotlight copy-btn"
+              data-copy="sunidhsingh710@gmail.com"
+              aria-label="Copy email address sunidhsingh710@gmail.com"
+            >
+              <div class="contact-icon" aria-hidden="true">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                  <rect x="2" y="4" width="20" height="16" rx="2"></rect>
+                  <polyline points="22,6 12,13 2,6"></polyline>
+                </svg>
+              </div>
+              <div class="contact-meta">
+                <span class="contact-label">Email (click to copy)</span>
+                <span class="contact-value">sunidhsingh710@gmail.com</span>
+              </div>
+              <span class="contact-action" aria-hidden="true">Copy</span>
+            </button>
+
+            <a href="https://github.com/Sunidh404" target="_blank" rel="noopener noreferrer" class="contact-card glass spotlight">
+              <div class="contact-icon" aria-hidden="true">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"></path>
+                </svg>
+              </div>
+              <div class="contact-meta">
+                <span class="contact-label">GitHub</span>
+                <span class="contact-value">github.com/Sunidh404</span>
+              </div>
+              <span class="contact-action" aria-hidden="true">↗</span>
+            </a>
+
+            <a href="mailto:sunidhsingh710@gmail.com" class="contact-card glass spotlight">
+              <div class="contact-icon" aria-hidden="true">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                  <line x1="22" y1="2" x2="11" y2="13"></line>
+                  <polygon points="22 2 15 22 11 13 2 9 22 2"></polygon>
+                </svg>
+              </div>
+              <div class="contact-meta">
+                <span class="contact-label">Direct Mail</span>
+                <span class="contact-value">Open in mail app</span>
+              </div>
+              <span class="contact-action" aria-hidden="true">↗</span>
+            </a>
+
+            <div class="contact-card glass">
+              <div class="contact-icon" aria-hidden="true">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path>
+                  <circle cx="12" cy="10" r="3"></circle>
+                </svg>
+              </div>
+              <div class="contact-meta">
+                <span class="contact-label">Location</span>
+                <span class="contact-value">MMMUT, Gorakhpur, UP, India</span>
+              </div>
+            </div>
+          </div>
+
+          <form class="contact-form glass spotlight reveal" id="contactForm" novalidate>
+            <div class="form-group">
+              <label for="name">Name</label>
+              <input type="text" id="name" name="name" placeholder="Your name" required />
+            </div>
+
+            <div class="form-group">
+              <label for="email">Email</label>
+              <input type="email" id="email" name="email" placeholder="you@example.com" required />
+            </div>
+
+            <div class="form-group">
+              <label for="message">Message</label>
+              <textarea id="message" name="message" rows="4" placeholder="Say hello or share an idea..." required></textarea>
+            </div>
+
+            <button type="submit" class="btn btn-primary btn-full">
+              <span>Send Message</span>
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <line x1="22" y1="2" x2="11" y2="13"></line>
+                <polygon points="22 2 15 22 11 13 2 9 22 2"></polygon>
+              </svg>
+            </button>
+
+            <p class="form-note">
+              Prefer email directly? Write to <a href="mailto:sunidhsingh710@gmail.com" class="inline-accent">sunidhsingh710@gmail.com</a>.
+            </p>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="container footer-inner">
+      <p>
+        © <span id="year">2026</span> <strong>Sunidh Kumar</strong> · B.Tech IT @ MMMUT Gorakhpur
+      </p>
+      <div class="footer-links">
+        <a href="https://github.com/Sunidh404" target="_blank" rel="noopener noreferrer" class="footer-link">GitHub</a>
+        <a href="mailto:sunidhsingh710@gmail.com" class="footer-link">Email</a>
+        <a href="#hero" class="back-to-top" aria-label="Back to top">
+          <span>Back to top</span>
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <polyline points="18 15 12 9 6 15"></polyline>
+          </svg>
+        </a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Toast Notification -->
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="script.js"></script>
+</body>
+</html>
